@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkillRouter — an open agentic website</title>
+<style>body{font-family:system-ui,sans-serif;max-width:820px;margin:40px auto;padding:0 20px;line-height:1.55;color:#17202a}
+h1{font-size:2rem;margin-bottom:.2em}.sub{color:#4d5b6a}textarea{width:100%;min-height:90px;padding:12px;font-size:1rem}
+button{background:#14532d;color:#fff;border:0;padding:12px 22px;font-size:1rem;border-radius:8px;cursor:pointer}
+li{margin:.7em 0}.box{background:#f2f6f3;border:1px solid #cfdccf;border-radius:10px;padding:16px}
+code{background:#eef1f4;padding:2px 6px;border-radius:4px}</style></head>
+<body>
+<h1>SkillRouter</h1>
+<p class="sub">An open agentic website. Give it a task: a front router agent selects only the specialist
+skill agents that change how the work is done — search, calculation, planning, presentation —
+and a verifier agent gates delivery. Built from a real 24-skill system used daily for construction
+estimating in Vietnam, where a wrong number costs real money.</p>
+<p id="status" class="box">Loading agent network…</p>
+<label for="task"><strong>Your task</strong></label>
+<textarea id="task">Estimate the wall quantity for a house, check the current regulation and material prices, then write a report</textarea>
+<p><button id="run">Route this task</button></p>
+<ol id="trace"></ol>
+<p id="verdict"></p>
+<h2>For agents and developers</h2>
+<p>This site publishes its agent network as data:
+<a href="agent-manifest.json"><code>agent-manifest.json</code></a> ·
+<a href="skillrouter.network.json"><code>skillrouter.network.json</code></a> ·
+<a href="links.json"><code>links.json</code></a> ·
+<a href="runtime.js"><code>runtime.js</code></a>.
+Any conforming runtime can load the network by URL and run it in the caller's browser.
+Peer policy is deny-by-default; no visitor key is ever sent to a peer site.
+Optional BYOK: plug in your own OpenAI-compatible router — the key stays in your browser.</p>
+<script type="module" src="runtime.js"></script>
+</body></html>
